@@ -1,0 +1,44 @@
+/* Robo uses the Flash stage coordinate system, one map unit per CSS pixel.
+   Smaller windows clip the minimum 1000x600 stage; the game is never scaled. */
+body.m7-robo-active{overflow:hidden}
+#battle-panel.robo-native,#battle-panel.robo-native *{cursor:var(--m7-native-cursor,auto)}
+#battle-panel.robo-native{position:fixed;inset:0;z-index:1000;margin:0;padding:0;background:#090e12;overflow:hidden;border:0;border-radius:0}
+#battle-panel.robo-native>.battle-toolbar,#battle-panel.robo-native>.battle-team,
+#battle-panel.robo-native>.battle-hud,#battle-panel.robo-native>.input-message,
+#battle-panel.robo-native>.battle-controls,#battle-panel.robo-native>#battle-asset-status{display:none}
+#battle-panel.robo-native .battle-stage{position:absolute;inset:0;width:max(100vw,1000px);height:max(100vh,600px);min-height:600px;max-height:none;border:0;border-radius:0;box-shadow:none;outline:none}
+#battle-panel.robo-native #battle-canvas,#battle-panel.robo-native #battle-overlay{border:0;border-radius:0}
+#robo-hud-host{position:absolute;inset:0;pointer-events:none;z-index:2;font-family:Tahoma,Arial,sans-serif}
+#battle-panel.robo-native #battle-paused{inset:auto auto 87px 50%;transform:translateX(-50%);z-index:3;pointer-events:none;background:#101010aa;border-radius:0;padding:5px 12px;font:12px Tahoma,Arial,sans-serif}
+#battle-panel.robo-native #battle-loading{z-index:5}
+#battle-panel.robo-native #battle-result{z-index:6}
+.robo-settings{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:270px;padding:18px;background:#151f27f5;border:2px solid #bac3c8;border-radius:5px;box-shadow:0 8px 32px #000a;font-family:Tahoma,Arial,sans-serif}
+.robo-settings h3{margin:0 0 15px;text-align:center;font-size:16px}
+.robo-settings button{display:block;width:100%;margin:8px 0;padding:9px 12px;font-size:13px}
+.robo-settings #robo-exit{margin-top:18px}
+#robo-hud-host .m85-skill-tooltip{position:absolute;z-index:35;width:292px;max-height:calc(100vh - 120px);overflow-y:auto;box-sizing:border-box;padding:12px;background:rgba(0,0,0,.86);border:1px solid #858585;color:#fff;font:12px Tahoma,Arial,sans-serif;pointer-events:auto;box-shadow:0 3px 15px #0008}
+#robo-hud-host .m85-skill-tooltip[hidden]{display:none}
+.battle-touch {display:none}
+@media (any-pointer:coarse) and (max-width:1400px) {
+  #battle-panel.robo-native .battle-stage {width:100%;height:100%;min-height:0}
+  .battle-touch-enabled .battle-touch:not([hidden]) {display:block;position:absolute;inset:0;z-index:3;pointer-events:none;user-select:none}
+  .battle-touch button,.touch-stick {pointer-events:auto;touch-action:none}
+  .touch-stick,.battle-touch button {color:white;border:2px solid #91adad;background:#172b34df;box-shadow:inset 0 1px 0 #adc2b94a,0 2px 5px #0008}
+  .touch-stick {position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:94px;height:94px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#324950c9,#112027b8)}
+  .touch-stick i {width:38px;height:38px;border-radius:50%;background:#8aa6ab;border:2px solid #b8c9c7}
+  .touch-skills,.touch-tools {position:absolute;right:max(12px,env(safe-area-inset-right));display:flex;gap:4px}
+  .touch-skills {bottom:max(12px,env(safe-area-inset-bottom));max-width:60%;flex-wrap:wrap;justify-content:flex-end}
+  .touch-tools {top:max(40px,env(safe-area-inset-top))}
+  .battle-touch button {box-sizing:border-box;min-width:44px;min-height:44px;max-width:82px;padding:3px 6px;font:700 12px/1.15 Tahoma,sans-serif;border-radius:8px}
+  .battle-touch button[aria-pressed=true] {border-color:#ffdf6e;background:#594b24}
+  .battle-touch button:disabled {color:#c3ccd2;background:#263039db}
+  .battle-touch [hidden] {display:none}
+  .touch-reticle {position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);border:2px dashed #fff8bf;border-radius:100%;filter:drop-shadow(0 1px 2px black)}
+  .touch-rotate {display:none}
+  .battle-touch-enabled .m7-skill {visibility:hidden}
+  .battle-touch-enabled .m7-score-a::before {content:"◆ "}
+  .battle-touch-enabled .m7-score-b::before {content:"▲ "}
+}
+@media (any-pointer:coarse) and (orientation:portrait) {
+  .touch-rotate {position:absolute;display:block;top:16%;left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:5px;background:#10252cce;color:#fff;font:13px Tahoma,sans-serif}
+}

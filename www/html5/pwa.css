@@ -1,0 +1,7 @@
+.pwa-actions{position:fixed;z-index:20;bottom:max(7px,env(safe-area-inset-bottom));left:max(7px,env(safe-area-inset-left));display:flex;gap:6px}
+.pwa-actions:empty,.pwa-actions button[hidden]{display:none}
+body>.pwa-actions{z-index:1051}
+[data-pwa-actions] .pwa-actions{position:static;margin:4px 0}
+.pwa-actions button,.pwa-guide button{font:600 13px/1.3 inherit;font-family:inherit;color:#fff0d0;background:#18383f;border:1px solid #c3a15c;border-radius:8px;min-height:40px;padding:5px 10px;cursor:pointer}
+.pwa-guide{max-width:min(320px,80vw);padding:20px;color:#f9f4e5;background:#18383f;border:1px solid #c3a15c;border-radius:12px;font:16px/1.5 system-ui}
+.pwa-guide p{margin:0 0 14px}.pwa-guide::backdrop{background:#07171bcc}
